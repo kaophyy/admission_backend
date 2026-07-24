@@ -119,3 +119,14 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
     console.log(`🚀 Server Backend đang chạy tại port: ${PORT}`);
 });
+
+// API 5: Xóa toàn bộ lịch sử tính điểm
+app.delete('/api/history', async (req, res) => {
+    try {
+        await db.query('DELETE FROM calculation_history');
+        res.json({ success: true, message: 'Đã xóa toàn bộ lịch sử!' });
+    } catch (err) {
+        console.error("Lỗi API DELETE /api/history:", err);
+        res.status(500).json({ error: 'Không thể xóa lịch sử!' });
+    }
+});

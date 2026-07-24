@@ -77,7 +77,7 @@ app.get('/api/benchmark', async (req, res) => {
     }
 });
 
-// API 3: Lưu lịch sử tính điểm
+// API 3: Lưu lịch sử tính điểm (POST)
 app.post('/api/save-history', async (req, res) => {
     const { major_id, final_score, status } = req.body;
     try {
@@ -92,7 +92,7 @@ app.post('/api/save-history', async (req, res) => {
     }
 });
 
-// API 4: Lấy 10 lượt tính điểm gần nhất để hiển thị ra Frontend
+// API 4: Lấy 10 lượt tính điểm gần nhất (GET)
 app.get('/api/history', async (req, res) => {
     try {
         const [rows] = await db.query(`

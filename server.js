@@ -77,7 +77,7 @@ app.get('/api/benchmark', async (req, res) => {
     }
 });
 
-// API 3: Lưu lịch sử tính điểm (POST)
+// API 3: Lưu lịch sử tính điểm
 app.post('/api/save-history', async (req, res) => {
     const { major_id, final_score, status } = req.body;
     try {
@@ -92,7 +92,7 @@ app.post('/api/save-history', async (req, res) => {
     }
 });
 
-// API 4: Lấy 10 lượt tính điểm gần nhất (GET)
+// API 4: Lấy 10 lượt tính điểm gần nhất
 app.get('/api/history', async (req, res) => {
     try {
         const [rows] = await db.query(`
@@ -107,4 +107,15 @@ app.get('/api/history', async (req, res) => {
         console.error("Lỗi API /api/history:", err);
         res.status(500).json({ error: 'Lỗi Server khi lấy lịch sử tính điểm!' });
     }
+});
+
+// Trang chủ kiểm tra Server
+app.get('/', (req, res) => {
+    res.send('🚀 Server Backend IUH Admission đang hoạt động ngon lành trên Cloud!');
+});
+
+// Khởi chạy Server (LUÔN LUÔN ĐẶT Ở CUỐI CÙNG FILE)
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+    console.log(`🚀 Server Backend đang chạy tại port: ${PORT}`);
 });

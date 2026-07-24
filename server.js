@@ -92,12 +92,19 @@ app.post('/api/save-history', async (req, res) => {
     }
 });
 
-app.get('/', (req, res) => {
-    res.send('🚀 Server Backend IUH Admission đang hoạt động ngon lành trên Cloud!');
-});
-
-// Khởi chạy Server (Dynamic Port để tương thích với Render.com)
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-    console.log(`🚀 Server Backend đang chạy tại port: ${PORT}`);
+// API 4: Lấy 10 lượt tính điểm gần nhất để hiển thị ra Frontend
+app.get('/api/history', async (req, res) => {
+    try {
+        const [rows] = await db.query(`
+            SELECT h.id, m.name AS major_name, h.final_score, h.status 
+            FROM calculation_history h
+            JOIN majors m ON h.major_id = m.id
+            ORDER BY h.id DESC
+            LIMIT 10
+        `);
+        res.json(rows);
+    } catch (err) {
+        console.error("Lỗi API /api/history:", err);
+        res.status(500).json({ error: 'Lỗi Server khi lấy lịch sử tính điểm!' });
+    }
 });
